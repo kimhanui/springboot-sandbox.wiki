@@ -12,7 +12,7 @@
 - 운영중인 컨테이너에서 사용하지 않는 이미지일 때: `docker rmi (이미지이름):(태그)`
 
 - 운영중인 컨테이너에서 사용중인 이미지:  
-  `docker rm -f $(docker ps -aq --filter ancestor=nginx:alpine)` //$()에서 특정 이미지를 사용하는 컨테이너 id목록 출력함
+  `docker rm -f $(docker ps -aq --filter ancestor=nginx:alpine)` // $()에서 특정 이미지를 사용하는 컨테이너 id목록 출력함
   `docker rmi (이미지이름)`  
   > 이미지 강제 삭제 (권장하지 않음): `docker rmi -f (이미지이름):(태그)`  
   > 이미지 고유 id는 살아있고 이미지 이름, 태그만 사라지기때문에 컨테이너는 이름없이 계속 돌아가기때문
@@ -40,6 +40,9 @@
 
 - 컨테이너 (중지없이) 강제 삭제: `docker rm -f (컨테이너이름)` 
 
+**컨테이너 접속**
+
+- 컨테이너 내부 콘솔에 접속: `docker -it exec (컨테이너이름) /bin/bash` 또는 `docker -it exec (컨테이너이름) bash`
 
 ## 볼륨
 
